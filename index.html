@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waldbaude am Staudamm | Biergarten & Gasthaus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-green: #2D4A3E;
+            --forest-dark: #1A2E26;
+            --warm-wood: #8B6914;
+            --cream: #F8F5F0;
+            --cream-dark: #EDE8E0;
+            --gold: #C9A84C;
+            --gold-light: #D4B96A;
+            --text-dark: #2C2C2C;
+            --text-light: #6B6B6B;
+            --white: #FFFFFF;
+            --accent-red: #8B3A3A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 46, 38, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.6rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-green) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1.5" fill="rgba(201,168,76,0.1)"/><circle cx="80" cy="40" r="2" fill="rgba(201,168,76,0.08)"/><circle cx="40" cy="70" r="1" fill="rgba(201,168,76,0.06)"/><circle cx="70" cy="80" r="1.5" fill="rgba(201,168,76,0.1)"/><circle cx="10" cy="60" r="1" fill="rgba(201,168,76,0.07)"/></svg>');
+            background-size: 200px 200px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            color: var(--gold-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge .star {
+            color: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--forest-dark);
+            box-shadow: 0 4px 15px rgba(201, 168, 76, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 24px;
+            height: 36px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes scrollWheel {
+            0%, 100% { opacity: 1; top: 6px; }
+            50% { opacity: 0.3; top: 16px; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--warm-wood);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 600;
+            color: var(--forest-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--gold);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--forest-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cream-dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--forest-green);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--cream);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--cream-dark);
+            background: var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--forest-green);
+            color: var(--white);
+            border-color: var(--forest-green);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-color: var(--gold);
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--forest-dark);
+            font-weight: 600;
+        }
+
+        .menu-card-price {
+            color: var(--warm-wood);
+            font-weight: 600;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-card-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .tag-vegan { background: #E8F5E9; color: #2E7D32; }
+        .tag-gluten { background: #FFF3E0; color: #E65100; }
+        .tag-alcohol { background: #F3E5F5; color: #7B1FA2; }
+        .tag-popular { background: #FFF8E1; color: #F57F17; }
+        .tag-size { background: #E3F2FD; color: #1565C0; }
+
+        /* Info Cards Section */
+        .info-section {
+            background: var(--forest-dark);
+            color: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.5rem;
+            color: var(--forest-dark);
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        .info-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .info-card a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-card a:hover {
+            color: var(--white);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(46, 125, 50, 0.3);
+            color: #81C784;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Accessibility & Services */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--cream);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            background: var(--cream-dark);
+            transform: translateX(5px);
+        }
+
+        .service-check {
+            width: 28px;
+            height: 28px;
+            background: var(--forest-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .service-text {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--cream);
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--forest-dark);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .review-count {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .review-quote {
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0;
+            height: 400px;
+            position: relative;
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--forest-dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            color: var(--gold-light);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--forest-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Waldbaude am Staudamm</a>
+            <ul class="nav-links">
+                <li><a href="#about">Über uns</a></li>
+                <li><a href="#menu">Speisekarte</a></li>
+                <li><a href="#services">Angebote</a></li>
+                <li><a href="#info">Kontakt</a></li>
+                <li><a href="#map">Anfahrt</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="star">★★★★★</span>
+                <span>4.8 von 453 Bewertungen</span>
+            </div>
+            <h1>Waldbaude am Staudamm</h1>
+            <p class="hero-subtitle">Biergarten & Gasthaus</p>
+            <div class="hero-location">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Hammerweg, 99885 Luisenthal, Germany
+            </div>
+            <div class="hero-buttons">
+                <a href="tel:+491772699755" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Reservieren
+                </a>
+                <a href="https://maps.app.goo.gl/z5ikBha56NrhpZfv6" target="_blank" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                    Route planen
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid fade-in">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&h=600&fit=crop" alt="Waldbaude am Staudamm Biergarten">
+                </div>
+                <div class="about-content">
+                    <span class="section-label">Über uns</span>
+                    <h3>Herzlich Willkommen in der Waldbaude</h3>
+                    <p>Genießen Sie entspannte Stunden in unserem gemütlichen Biergarten am Staudamm. Wir bieten Ihnen frische, regionale Küche mit saisonalen Zutaten – ohne Fertigprodukte und TK-Ware. Unsere Speisen werden täglich frisch zubereitet.</p>
+                    <p>Ob nach einer Wanderung, einem Ausflug oder einfach so – bei uns finden Sie die perfekte Atmosphäre zum Wohlfühlen. Unser Motto: Frisch. Regional. Saisonal. Nachhaltig.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🌿</div>
+                            <span class="feature-text">Regionale Küche</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🍺</div>
+                            <span class="feature-text">Paulaner vom Fass</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🌳</div>
+                            <span class="feature-text">Idyllische Lage</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">♿</div>
+                            <span class="feature-text">Barrierefrei</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Speisekarte</span>
+                <h2 class="section-title">Unser Angebot</h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">Frisch zubereitet mit regionalen Produkten – nur so lange der Vorrat reicht!</p>
+            </div>
+
+            <div class="menu-tabs fade-in">
+                <button class="menu-tab active" onclick="filterMenu('all')">Alles</button>
+                <button class="menu-tab" onclick="filterMenu('drinks')">Getränke</button>
+                <button class="menu-tab" onclick="filterMenu('food')">Speisen</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Drinks -->
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Paulaner Münchner Hell</h4>
+                        <span class="menu-card-price">0,3l €3,00 | 0,5l €4,80</span>
+                    </div>
+                    <p class="menu-card-desc">Frisch vom Fass – das Original aus München</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Beliebt</span>
+                        <span class="menu-tag tag-size">0,3l / 0,5l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Paulaner Weißen</h4>
+                        <span class="menu-card-price">0,3l €3,00 | 0,5l €4,80</span>
+                    </div>
+                    <p class="menu-card-desc">Hefeweizen vom Fass – fruchtig und erfrischend</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-size">0,3l / 0,5l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Schwarzbacher Radler</h4>
+                        <span class="menu-card-price">0,3l €3,00 | 0,5l €3,80</span>
+                    </div>
+                    <p class="menu-card-desc">Erfrischende Mischung aus Bier und Limonade</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-size">0,3l / 0,5l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Schwarzbacher Fassbrause</h4>
+                        <span class="menu-card-price">0,3l €2,80 | 0,5l €3,80</span>
+                    </div>
+                    <p class="menu-card-desc">Waldmeister oder Himbeere – alkoholfrei</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Beliebt</span>
+                        <span class="menu-tag tag-size">0,3l / 0,5l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Gin Tonic 4cl</h4>
+                        <span class="menu-card-price">€5,90</span>
+                    </div>
+                    <p class="menu-card-desc">Mit Premium Gin und Tonic Water</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-alcohol">Alkoholisch</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Coca Cola / Spezi / Orangen Limo</h4>
+                        <span class="menu-card-price">0,33l €3,30</span>
+                    </div>
+                    <p class="menu-card-desc">Erfrischende Softdrinks</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-size">0,33l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Mineralwasser medium / still</h4>
+                        <span class="menu-card-price">0,25l €2,00</span>
+                    </div>
+                    <p class="menu-card-desc">Frisches Quellwasser</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-size">0,25l</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="drinks">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Pott Kaffee / Tee</h4>
+                        <span class="menu-card-price">€2,80</span>
+                    </div>
+                    <p class="menu-card-desc">Tee-Sorten: Früchte, Kamille, Pfefferminze, Schwarz, Grün, Kräuter</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Beliebt</span>
+                    </div>
+                </div>
+
+                <!-- Food -->
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Fettbemme</h4>
+                        <span class="menu-card-price">€2,50</span>
+                    </div>
+                    <p class="menu-card-desc">Schmalzbrot mit Gewürzgurke – klassisch thüringisch</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-vegan">Auch vegan</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Bockwurst oder Paar Wiener</h4>
+                        <span class="menu-card-price">€3,50</span>
+                    </div>
+                    <p class="menu-card-desc">Mit frischem Brot – deftig und lecker</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Klassiker</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Frisch gekochte Soljanka</h4>
+                        <span class="menu-card-price">€8,00</span>
+                    </div>
+                    <p class="menu-card-desc">Herzhafte Eintopf-Suppe mit dazu etwas Brot</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-gluten">Glutenfrei</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Brot-Käse-Salat</h4>
+                        <span class="menu-card-price">€10,00</span>
+                    </div>
+                    <p class="menu-card-desc">Mit selbstgemachter Vinaigrette – Blattsalat, Käsewürfel, warme Bockwurst, Erdbeervinaigrette, frische Kräuter</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Empfehlung</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Käsebrett</h4>
+                        <span class="menu-card-price">€10,00</span>
+                    </div>
+                    <p class="menu-card-desc">Hartkäse, Weichkäse, Gemüse, Brot</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Zum Teilen</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Bockwurstbrett</h4>
+                        <span class="menu-card-price">€10,00</span>
+                    </div>
+                    <p class="menu-card-desc">Thür. Knackwurst, Gemüse, Brot</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Klassiker</span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="food">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Selbstgebackener Kuchen</h4>
+                        <span class="menu-card-price">€3,30</span>
+                    </div>
+                    <p class="menu-card-desc">Nach täglichem Angebot – frisch aus der Küche</p>
+                    <div class="menu-card-tags">
+                        <span class="menu-tag tag-popular">Hausgemacht</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="info">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label" style="color: var(--gold-light);">Kontakt & Öffnungszeiten</span>
+                <h2 class="section-title" style="color: var(--white);">Besuchen Sie uns</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <div class="info-icon">📍</div>
+                    <h3>Adresse</h3>
+                    <p>Hammerweg<br>99885 Luisenthal<br>Thüringen, Germany</p>
+                    <a href="https://maps.app.goo.gl/z5ikBha56NrhpZfv6" target="_blank">Auf Google Maps ansehen →</a>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">🕐</div>
+                    <h3>Öffnungszeiten</h3>
+                    <p>Täglich: 11:00 – 18:00 Uhr<br>Mittwoch: Ruhetag</p>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        Aktuell geöffnet
+                    </div>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">📞</div>
+                    <h3>Reservierung</h3>
+                    <p><a href="tel:+491772699755">+49 177 2699755</a></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Gerne nehmen wir Ihre Reservierung entgegen!</p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">💶</div>
+                    <h3>Preise</h3>
+                    <p>€10 – €20 pro Person<br>Gemeldet von 132 Gästen</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Bezahlen vor Ort</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Ausstattung</span>
+                <h2 class="section-title">Was wir bieten</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="services-grid fade-in">
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Outdoor-Sitzplätze (Biergarten)</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Dine-in (Innenbereich)</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Alkoholische Getränke</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Bier vom Fass</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Kaffee & Heißgetränke</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Warme Küche & Snacks</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Vegane Optionen</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Vegetarische Optionen</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Rollstuhlgerechter Parkplatz</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Rollstuhlgerechter Eingang</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Rollstuhlgerechte Sitzplätze</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span class="service-text">Spirituosen & Cocktails</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Bewertungen</span>
+                <h2 class="section-title">Das sagen unsere Gäste</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-score">4.8</div>
+                <p class="review-count">Basierend auf 453 Google-Bewertungen</p>
+                <p class="review-quote">„Ein wunderbarer Biergarten mit herrlicher Atmosphäre. Das Essen ist frisch und lecker, die Getränke kalt und das Personal sehr freundlich. Ein echter Geheimtipp in Luisenthal!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="map">
+        <iframe 
+            class="map-iframe" 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2541.0!2d10.5!3d50.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDQ4JzAwLjAiTiAxMMKwMzAnMDAuMCJF!5e0!3m2!1sde!2sde!4v1" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-overlay">
+            <a href="https://maps.app.goo.gl/z5ikBha56NrhpZfv6" target="_blank" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                Route in Google Maps öffnen
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Waldbaude am Staudamm</h3>
+                <p>Ihr Biergarten & Gasthaus in Luisenthal. Genießen Sie frische, regionale Küche in idyllischer Umgebung am Staudamm.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" title="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="https://maps.app.goo.gl/z5ikBha56NrhpZfv6" target="_blank" title="Google Maps">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#about">Über uns</a></li>
+                    <li><a href="#menu">Speisekarte</a></li>
+                    <li><a href="#services">Angebote</a></li>
+                    <li><a href="#info">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="tel:+491772699755">+49 177 2699755</a></li>
+                    <li><a href="https://maps.app.goo.gl/z5ikBha56NrhpZfv6" target="_blank">Hammerweg, 99885 Luisenthal</a></li>
+                    <li>Mo, Di, Do–So: 11–18 Uhr</li>
+                    <li>Mi: Ruhetag</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Waldbaude am Staudamm. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu filter
+        function filterMenu(category) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            const cards = document.querySelectorAll('.menu-card');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
